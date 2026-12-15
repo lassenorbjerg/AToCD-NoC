@@ -1,4 +1,6 @@
 // Shared parameters and types.
+`timescale 1ns/1ps
+
 package noc_pkg;
 
     parameter int WIDTH   = 3;

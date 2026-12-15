@@ -38,7 +38,6 @@ jobs:
             -Irtl \
             --Mdir obj_${{ matrix.tb }} \
             --top-module ${{ matrix.tb }} \
-            rtl/noc_pkg.sv \
             rtl/*.sv \
             tb/${{ matrix.tb }}.sv
 

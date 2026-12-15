@@ -47,6 +47,8 @@
 // FWFT       : [1:0] : Use FWFT config or standard : 1
 // ------------------------------------------------------------------------------------
 
+`timescale 1ns/1ps
+
 import noc_pkg::*;
 
 `ifndef SYNC_FIFO_BUFFER_INCLUDE 

@@ -20,8 +20,8 @@ module tb_fifo;
     logic             empty_o;
 
     fifo #(
-        .WIDTH(WIDTH),
-        .DEPTH(DEPTH)
+        .DATA_WIDTH(WIDTH),
+        .FIFO_DEPTH(DEPTH)
     ) dut (
         .clk_i(clk),
         .rst_n_i(rst_n_i),
@@ -33,7 +33,7 @@ module tb_fifo;
         .rd_data_o(rdata_o),
 
         .full_o(full_o),
-        .empty_o(empty_o),
+        .empty_o(empty_o)
     );
 
     initial begin
