@@ -240,6 +240,6 @@ module fifo #(
 
         end : next_state_logic
 
-endmodule : sync_FIFO_buffer
+endmodule : fifo
 
 `endif
