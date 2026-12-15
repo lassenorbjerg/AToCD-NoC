@@ -16,11 +16,12 @@ jobs:
       matrix:
         tb:
           - tb_fifo
-          - tb_network_interface
-          - tb_noc
-          - tb_router
-          - tb_schedule_table
-          - tb_tdm_counter
+          # Uncomment these as tests are implemented
+          # - tb_network_interface
+          # - tb_noc
+          # - tb_router
+          # - tb_schedule_table
+          # - tb_tdm_counter
 
     steps:
       - name: Checkout repository

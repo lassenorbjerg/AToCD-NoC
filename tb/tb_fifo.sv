@@ -13,36 +13,27 @@ module tb_fifo;
     logic [WIDTH-1:0] wdata_i;
     logic             wr_en_i;
     logic             full_o;
-    logic             almost_full;
-    logic             wr_err;
-    logic [DEPTH-1:0] wr_count;
 
     // Læsesiden
     logic             rd_en_i;
     logic [WIDTH-1:0] rdata_o;
     logic             empty_o;
-    logic             rd_err;
-    logic [DEPTH-1:0] rd_count;
-    logic             almost_empty;
 
     fifo #(
         .WIDTH(WIDTH),
         .DEPTH(DEPTH)
     ) dut (
-        .clk(clk),
+        .clk_i(clk),
         .rst_n_i(rst_n_i),
-        .wdata_i(wdata_i),
-        .wr_en_i(wr_en_i),
+
+        .wr_data_i(wdata_i),
+        .write_i(wr_en_i),
+
+        .read_i(rd_en_i),
+        .rd_data_o(rdata_o),
+
         .full_o(full_o),
-        .almost_full(almost_full),
-        .wr_err(wr_err),
-        .wr_count(wr_count),
-        .rd_en_i(rd_en_i),
-        .rdata_o(rdata_o),
         .empty_o(empty_o),
-        .rd_err(rd_err),
-        .rd_count(rd_count),
-        .almost_empty(almost_empty)
     );
 
     initial begin
