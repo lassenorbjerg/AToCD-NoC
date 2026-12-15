@@ -52,7 +52,7 @@ import noc_pkg::*;
 `ifndef SYNC_FIFO_BUFFER_INCLUDE 
     `define SYNC_FIFO_BUFFER_INCLUDE
 
-module sync_FIFO_buffer #(
+module fifo #(
 
     parameter DATA_WIDTH = DATA_W,
 
