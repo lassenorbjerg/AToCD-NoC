@@ -1,0 +1,45 @@
+# Written by AI
+
+name: Verilator Simulation
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  verilator:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        tb:
+          - tb_fifo
+          - tb_network_interface
+          - tb_noc
+          - tb_router
+          - tb_schedule_table
+          - tb_tdm_counter
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Verilator
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator
+
+      - name: Lint and build testbench (${{ matrix.tb }})
+        run: |
+          verilator --binary -Wall -sv \
+            -Irtl \
+            --Mdir obj_${{ matrix.tb }} \
+            --top-module ${{ matrix.tb }} \
+            rtl/noc_pkg.sv \
+            rtl/*.sv \
+            tb/${{ matrix.tb }}.sv
+
+      - name: Run simulation (${{ matrix.tb }})
+        run: ./obj_${{ matrix.tb }}/V${{ matrix.tb }}
