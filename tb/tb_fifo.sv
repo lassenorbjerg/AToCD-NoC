@@ -2,8 +2,7 @@
 
 module tb_fifo;
 
-    logic clk = 1'b0;
-    always #5 clk = ~clk;
+    logic clk;
 
     logic rst_n_i;
     localparam int WIDTH = 32;
@@ -37,6 +36,9 @@ module tb_fifo;
     );
 
     initial begin
+        forever begin
+        clk = 0;
+        #1 clk = ~clk;
         rst_n_i = 1;
         repeat (10) @(posedge clk);
         rst_n_i = 0;
@@ -73,7 +75,7 @@ module tb_fifo;
         end
         @(posedge clk);
         rd_en_i = 0;
-    end
+    end end
 
 endmodule : tb_fifo
 

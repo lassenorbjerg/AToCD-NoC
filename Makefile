@@ -5,9 +5,9 @@
 #   make clean                     remove build output
 
 VERILATOR ?= verilator
-VIEWER    ?= surfer
-TB        ?= noc
-TOP       ?= noc
+VIEWER    ?= code
+TB        ?= fifo
+TOP       ?= fifo
 
 PKG  := rtl/noc_pkg.sv
 RTL  := $(PKG) $(filter-out $(PKG),$(wildcard rtl/*.sv))
@@ -23,8 +23,10 @@ VFLAGS := --binary --timing --timescale 1ns/1ps --assert --trace-fst --trace-str
 sim: build/$(TB)/sim
 	./$<
 
-waves: build/$(TB)/sim
+wave_gen: build/$(TB)/sim
 	-./$<
+
+waves: wave_gen
 	$(VIEWER) build/$(TB).fst
 
 test: $(TBS:%=build/%/sim)

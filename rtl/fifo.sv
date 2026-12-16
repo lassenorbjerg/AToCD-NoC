@@ -238,6 +238,9 @@ module fifo #(
                     write_ptr_NXT = write_ptr_inc;
                     read_ptr_NXT = read_ptr_inc;
                 end
+
+                default: begin
+                end
             endcase
 
         end : next_state_logic
