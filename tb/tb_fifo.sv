@@ -36,13 +36,16 @@ module tb_fifo;
     );
 
     initial begin
+        $dumpfile("build/fifo.fst");
+        $dumpvars(0, tb_fifo);
+
         forever begin
         clk = 0;
         #1 clk = ~clk;
         rst_n_i = 1;
         repeat (10) @(posedge clk);
         rst_n_i = 0;
-        
+
         // We write data to the FIFO
         for (int i = 0; i < 5; i++) begin
             @(posedge clk);
@@ -70,7 +73,7 @@ module tb_fifo;
         wr_en_i = 0;
 
         for (int i = 0; i < 9; i++) begin
-            @(posedge clk);   
+            @(posedge clk);
             rd_en_i = 1;
         end
         @(posedge clk);
