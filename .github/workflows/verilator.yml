@@ -32,14 +32,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y verilator
 
-      - name: Lint and build testbench (${{ matrix.tb }})
+      - name: Make test
         run: |
-          verilator --binary -Wall -sv \
-            -Irtl \
-            --Mdir obj_${{ matrix.tb }} \
-            --top-module ${{ matrix.tb }} \
-            rtl/*.sv \
-            tb/${{ matrix.tb }}.sv
-
-      - name: Run simulation (${{ matrix.tb }})
-        run: ./obj_${{ matrix.tb }}/V${{ matrix.tb }}
+          make test
