@@ -5,7 +5,7 @@
 #   make clean                     remove build output
 
 VERILATOR ?= verilator
-VIEWER    ?= code
+VIEWER    ?= surfer
 TB        ?= fifo
 TOP       ?= fifo
 

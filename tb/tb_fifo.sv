@@ -1,4 +1,4 @@
-`timescale 1ps/1ps
+`timescale 1ns/1ps
 
 module tb_fifo;
 
@@ -35,16 +35,19 @@ module tb_fifo;
         .empty_o(empty_o)
     );
 
+    initial clk = 0;
+    always #5 clk = ~clk;
+
     initial begin
         $dumpfile("build/fifo.fst");
         $dumpvars(0, tb_fifo);
 
-        forever begin
-        clk = 0;
-        #1 clk = ~clk;
-        rst_n_i = 1;
-        repeat (10) @(posedge clk);
+        wdata_i = '0;
+        wr_en_i = 0;
+        rd_en_i = 0;
         rst_n_i = 0;
+        repeat (10) @(posedge clk);
+        rst_n_i = 1;
 
         // We write data to the FIFO
         for (int i = 0; i < 5; i++) begin
@@ -78,7 +81,10 @@ module tb_fifo;
         end
         @(posedge clk);
         rd_en_i = 0;
-    end end
+
+        repeat (5) @(posedge clk);
+        $finish;
+    end
 
 endmodule : tb_fifo
 
