@@ -5,7 +5,7 @@ name: Verilator Simulation
 on:
   workflow_dispatch:
   push:
-    branches: ["**"]
+    branches: ["main", "master"]
   pull_request:
 
 jobs:
