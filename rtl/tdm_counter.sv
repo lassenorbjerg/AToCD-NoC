@@ -2,6 +2,9 @@
 
 import noc_pkg::*;
 
+// tilføjet så der er 4 bit på hver side i if  logikken.
+localparam slot_t MAX_SLOT = SCHEDULE_SLOTS - 1;
+
 module tdm_counter(
     input   logic clk_i,
     input   logic rst_n_i,
@@ -11,7 +14,7 @@ module tdm_counter(
     always_ff @(posedge clk_i or negedge rst_n_i) begin : counter_register
         if (!rst_n_i) begin
             slot_o <= '0;
-        end else if (slot_o == SCHEDULE_SLOTS - 1) begin
+        end else if (slot_o == MAX_SLOT) begin
             slot_o <= '0;
         end else begin
             slot_o <= slot_o + 1'b1;
