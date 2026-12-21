@@ -3,7 +3,7 @@
 import noc_pkg::*;
 
 // tilføjet så der er 4 bit på hver side i if  logikken.
-localparam slot_t MAX_SLOT = SCHEDULE_SLOTS - 1;
+localparam slot_t MAX_SLOT = slot_t'(SCHEDULE_SLOTS - 1);
 
 module tdm_counter(
     input   logic clk_i,
