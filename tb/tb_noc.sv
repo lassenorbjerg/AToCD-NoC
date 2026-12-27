@@ -54,7 +54,7 @@ module tb_noc;
         next_slot();
         for (int n = 0; n < NODES; n++) begin
             tx_valid[n] = 0;
-            // tx[n] = '0;
+            tx[n] = '0;
         end
 
         // two rounds should be enough
