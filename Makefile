@@ -6,8 +6,8 @@
 
 VERILATOR ?= verilator
 VIEWER    ?= surfer
-TB        ?= fifo
-TOP       ?= fifo
+TB        ?= noc
+TOP       ?= noc
 
 PKG  := rtl/noc_pkg.sv
 RTL  := $(PKG) $(filter-out $(PKG),$(wildcard rtl/*.sv))
