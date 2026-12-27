@@ -23,13 +23,6 @@ module noc
     packet_t router_in [NODES][PORTS];
     packet_t router_out [NODES][PORTS];
 
-    slot_t slot;
-    tdm_counter tdm_counter (
-        .clk_i  (clk),
-        .rst_n_i(~rst),
-        .slot_o (slot)
-    );
-
     for (genvar x = 0; x < WIDTH; x++) begin : width
         for (genvar y = 0; y < LENGTH; y++) begin : length
             localparam int node_num = x * WIDTH + y;
