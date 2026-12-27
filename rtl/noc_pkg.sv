@@ -9,6 +9,7 @@ package noc_pkg;
     parameter int SCHEDULE_SLOTS = 10;
     parameter int PORTS = 5;
     parameter int DATA_W = 32;
+    parameter int FIFO_WIDTH = 36;
     parameter int TX_DEPTH = 8;
     parameter int RX_DEPTH = 8;
 

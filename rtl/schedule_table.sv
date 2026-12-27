@@ -1,5 +1,12 @@
 // Where the schedule comes from:
 //   https://www.jopdesign.com/doc/nocshd.pdf#nameddest=subsection.4.3
+// |     | 0   | 1   | 2   | 3   | 4   | 5   | 6   | 7   | 8     | 9     |
+// | --- | --- | --- | --- | --- | --- | --- | --- | --- | ----- | ----- |
+// | L   |     |     | N   | S   | S   | N   | S   | W   | N     | **E** |
+// | N   |     |     | E   | W   |     | L   |     |     |       |       |
+// | E   | L   |     | L   |     |     |     | L   |     |       |       |
+// | S   |     | W   |     |     | E   |     |     | L   |       |       |
+// | W   |     | L   |     | L   |     |     |     |     | **L** |       |
 
 `timescale 1ns/1ps
 
